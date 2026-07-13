@@ -29,7 +29,7 @@ export interface AuthResponse {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly API_URL = 'http://localhost:5000/api/auth';
+  private readonly API_URL = 'https://taskflow-mean-stack.onrender.com//api/auth';
 
   private currentUserSignal = signal<AuthUser | null>(null);
   private tokenSignal = signal<string | null>(null);
@@ -132,7 +132,7 @@ export interface UpdateTaskPayload {
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-  private readonly API_URL = 'http://localhost:5000/api/tasks';
+  private readonly API_URL = 'https://taskflow-mean-stack.onrender.com//api/tasks';
 
   constructor(private http: HttpClient) {}
 
