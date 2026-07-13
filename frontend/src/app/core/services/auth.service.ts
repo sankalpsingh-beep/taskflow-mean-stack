@@ -18,7 +18,7 @@ export interface AuthResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly API_URL = 'https://taskflow-mean-stack.onrender.com/api/auth'; // Fallback to 5050 if 5500 is blocked, let's keep it robust and try 5050 directly. Wait! Let's check which port our server was running on. It was port 5050! So we use 5050.
-  // Wait, let's just make it 'http://localhost:5050/api/auth'
+  // Production API
 
   private currentUserSignal = signal<AuthUser | null>(null);
   private tokenSignal = signal<string | null>(null);
@@ -56,13 +56,13 @@ export class AuthService {
 
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>('http://localhost:5050/api/auth/login', { email, password })
+      .post<AuthResponse>('https://taskflow-mean-stack.onrender.com/api/auth/login', { email, password })
       .pipe(tap((response) => this.handleAuth(response)));
   }
 
   register(name: string, email: string, password: string): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>('http://localhost:5050/api/auth/register', { name, email, password })
+      .post<AuthResponse>('https://taskflow-mean-stack.onrender.com/api/auth/register', { name, email, password })
       .pipe(tap((response) => this.handleAuth(response)));
   }
 
