@@ -17,7 +17,7 @@ export interface AuthResponse {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly API_URL = 'http://localhost:5500/api/auth'; // Fallback to 5050 if 5500 is blocked, let's keep it robust and try 5050 directly. Wait! Let's check which port our server was running on. It was port 5050! So we use 5050.
+  private readonly API_URL = 'https://taskflow-mean-stack.onrender.com/api/auth'; // Fallback to 5050 if 5500 is blocked, let's keep it robust and try 5050 directly. Wait! Let's check which port our server was running on. It was port 5050! So we use 5050.
   // Wait, let's just make it 'http://localhost:5050/api/auth'
 
   private currentUserSignal = signal<AuthUser | null>(null);
