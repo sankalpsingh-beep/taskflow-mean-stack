@@ -1,0 +1,153 @@
+<app-navbar></app-navbar>
+
+<main class="dashboard">
+  <div class="container">
+    <!-- Header -->
+    <div class="dashboard-header animate-fade-in">
+      <div class="header-left">
+        <h1>My Tasks</h1>
+        <p class="header-subtitle">Manage and track your work</p>
+      </div>
+      <button class="btn btn-primary btn-lg" (click)="openCreateForm()">
+        <span>+</span> New Task
+      </button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid animate-fade-in">
+      <div class="stat-card">
+        <div class="stat-value">{{ getTaskStats().total }}</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+      <div class="stat-card stat-todo">
+        <div class="stat-value">{{ getTaskStats().todo }}</div>
+        <div class="stat-label">To Do</div>
+      </div>
+      <div class="stat-card stat-progress">
+        <div class="stat-value">{{ getTaskStats().inProgress }}</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card stat-done">
+        <div class="stat-value">{{ getTaskStats().done }}</div>
+        <div class="stat-label">Done</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar animate-fade-in">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Search tasks..."
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="applyFilters()"
+        />
+      </div>
+      <div class="filter-group">
+        <select [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
+          <option value="all">All Status</option>
+          <option value="todo">To Do</option>
+          <option value="in-progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+        <select [(ngModel)]="priorityFilter" (ngModelChange)="applyFilters()">
+          <option value="all">All Priority</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+      <div class="error-alert">
+        <span>⚠</span> {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <p>Loading tasks...</p>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading() && filteredTasks().length === 0) {
+      <div class="empty-state animate-fade-in">
+        <div class="empty-icon">📋</div>
+        <h2>No tasks found</h2>
+        @if (searchQuery || statusFilter !== 'all' || priorityFilter !== 'all') {
+          <p>Try adjusting your filters</p>
+        } @else {
+          <p>Create your first task to get started!</p>
+          <button class="btn btn-primary" (click)="openCreateForm()">
+            <span>+</span> Create Task
+          </button>
+        }
+      </div>
+    }
+
+    <!-- Task Grid -->
+    @if (!isLoading() && filteredTasks().length > 0) {
+      <div class="task-grid">
+        @for (task of filteredTasks(); track task._id; let i = $index) {
+          <div class="task-card animate-fade-in" [style.animation-delay]="(i * 0.05) + 's'">
+            <div class="task-card-header">
+              <div class="task-badges">
+                <span class="badge" [ngClass]="'badge-' + task.priority">
+                  {{ getPriorityLabel(task.priority) }}
+                </span>
+                <span
+                  class="badge badge-status"
+                  [ngClass]="'badge-' + task.status"
+                  (click)="toggleStatus(task)"
+                  title="Click to change status"
+                >
+                  {{ getStatusLabel(task.status) }}
+                </span>
+              </div>
+              <div class="task-actions">
+                <button class="action-btn edit-btn" (click)="openEditForm(task)" title="Edit task">
+                  ✏️
+                </button>
+                <button class="action-btn delete-btn" (click)="deleteTask(task)" title="Delete task">
+                  🗑️
+                </button>
+              </div>
+            </div>
+
+            <h3 class="task-title" [class.task-done]="task.status === 'done'">
+              {{ task.title }}
+            </h3>
+
+            @if (task.description) {
+              <p class="task-description">{{ task.description }}</p>
+            }
+
+            <div class="task-footer">
+              <span
+                class="task-date"
+                [class.overdue]="isOverdue(task.dueDate, task.status)"
+              >
+                📅 {{ formatDate(task.dueDate) }}
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</main>
+
+<!-- Task Form Modal -->
+@if (showForm()) {
+  <app-task-form
+    [task]="editingTask()"
+    (close)="closeForm()"
+    (saved)="onTaskSaved()"
+  ></app-task-form>
+}

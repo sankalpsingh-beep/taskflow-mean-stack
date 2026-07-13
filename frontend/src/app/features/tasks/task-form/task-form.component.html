@@ -1,0 +1,85 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal-card animate-slide-up">
+    <div class="modal-header">
+      <h2>{{ isEditing ? 'Edit Task' : 'Create New Task' }}</h2>
+      <button class="modal-close" (click)="close.emit()">✕</button>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-alert">
+        <span>⚠</span> {{ errorMessage }}
+      </div>
+    }
+
+    <form (ngSubmit)="onSubmit()" class="modal-form">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input
+          type="text"
+          id="title"
+          [(ngModel)]="title"
+          name="title"
+          placeholder="What needs to be done?"
+          required
+          maxlength="100"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          [(ngModel)]="description"
+          name="description"
+          placeholder="Add some details..."
+          rows="3"
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" [(ngModel)]="status" name="status">
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select id="priority" [(ngModel)]="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dueDate">Due Date</label>
+        <input
+          type="date"
+          id="dueDate"
+          [(ngModel)]="dueDate"
+          name="dueDate"
+        />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="close.emit()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+          @if (isLoading) {
+            <span class="spinner"></span>
+            Saving...
+          } @else {
+            {{ isEditing ? 'Save Changes' : 'Create Task' }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

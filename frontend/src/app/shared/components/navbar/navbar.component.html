@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/tasks" class="navbar-brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-text">TaskFlow</span>
+    </a>
+
+    @if (authService.isLoggedIn()) {
+      <div class="navbar-right">
+        <div class="user-info">
+          <div class="user-avatar">
+            {{ authService.currentUser()?.name?.charAt(0)?.toUpperCase() }}
+          </div>
+          <span class="user-name">{{ authService.currentUser()?.name }}</span>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <span class="logout-icon">⏻</span>
+          <span class="logout-text">Logout</span>
+        </button>
+      </div>
+    }
+  </div>
+</nav>
