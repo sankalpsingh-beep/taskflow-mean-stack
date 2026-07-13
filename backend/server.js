@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 5050;
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:4200',
+  origin: true,
   credentials: true
 }));
 app.use(express.json());
